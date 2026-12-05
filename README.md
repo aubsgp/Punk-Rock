@@ -1,3 +1,7 @@
+About
+========
+This is a tool for separating music audio from sfx in Pokemon Platinum and derived romhacks. The lua script stops the game from playing the music, and communicates to the executable what music is currently playing. The exe then plays the music the game would otherwise be playing. This lets you, for instance, have normal speed music while playing on speedup, as well as separate audio channels for music and sfx (mainly useful for editing). 
+
 Installation
 ========
 1) Go [here](https://github.com/aubsgp/Punk-Rock/releases) for releases.
