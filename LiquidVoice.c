@@ -113,3 +113,6 @@ __declspec(dllexport) int luaopen_LiquidVoice(lua_State *L)
     luaL_register(L, NULL, liquidVoiceLib);
     return 1;
 }
+
+// BIZHAWK: gcc -shared -I deps/lua54 LiquidVoice.c deps/lua54/lua54.dll -o bin/Bizhawk/LiquidVoice.dll
+// DESMUME: gcc -shared -I deps/lua51 LiquidVoice.c deps/lua51/lua51.dll -o bin/DeSmuME/LiquidVoice.dll
