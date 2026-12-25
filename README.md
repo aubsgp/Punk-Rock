@@ -5,20 +5,21 @@ This is a tool for separating music audio from sfx in Pokemon Platinum and deriv
 Installation
 ========
 1) Go [here](https://github.com/aubsgp/Punk-Rock/releases) for releases.
-2) Extract the contents of the .zip into your Desmume folder. "lua51.dll" should sit next to your emulator.
+2) IF DESMUME: Extract the contents of the .zip into your DeSmuME folder. That is to say, "lua51.dll" should sit in the same folder as your DeSmuME application.
 (If you already have a copy of lua51.dll from installing another lua script, this is fine, and you do not need to overwrite it.)
+IF BIZHAWK: Copy the contents of the Punk-Rock folder itself into the Bizhawk folder. That is to say, "Soundproof.lua" should sit next to EmuHawk. 
 
 Setup
 ========
 1) Open PunkRock.exe. A file manager window should appear. In it, select the .nds ROM you are playing. The program will read the file and extract the music, so it knows what to play.
-2) In Desmume, while playing the game, run Soundproof.lua. Bizhawk is not currently supported.
+2) In your emulator, while playing the game, run Soundproof.lua.
 3) Et voila.
 
 Controls
 ========
 You can toggle the music with Backspace. If you want to change which key is used, you can do so by editing the Soundproof.lua file: ctrl+f "backspace", then replace it with whichever key you like. A list of keys may be found [here](https://github.com/TASEmulators/desmume/blob/master/desmume/src/lua-engine.cpp#L4065).
 
-<b>VERY IMPORTANT</b>: Bear in mind that you cannot use normal Desmume speedup while running ANY persistent Lua script. The reason for this is that Desmume's speedup doesn't just uncap the framerate, it also tells the emulator to skip rendering most of the frames -- unfortunately, this causes unplayable stuttering for most Lua scripts, which run on a frame-by-frame basis. If you want to have speedup while running any lua script, you must instead use - or = to adjust your framerate target, or else set up a hotkey to toggle limiting framerate. This will give you the same sped-up gameplay, without breaking this or any other lua scripts you're using.
+<b>VERY IMPORTANT</b>: Bear in mind that you cannot use normal DeSmuME speedup while running ANY persistent Lua script. The reason for this is that DeSmuME's speedup doesn't just uncap the framerate, it also tells the emulator to skip rendering most of the frames -- unfortunately, this causes unplayable stuttering for most Lua scripts, which run on a frame-by-frame basis. If you want to have speedup while running any lua script, you must instead use - or = to adjust your framerate target, or else set up a hotkey to toggle limiting framerate. This will give you the same sped-up gameplay, without breaking this or any other lua scripts you're using.
 
 Dependencies
 ========
