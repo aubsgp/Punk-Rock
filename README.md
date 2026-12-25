@@ -6,8 +6,8 @@ Installation
 ========
 1) Go [here](https://github.com/aubsgp/Punk-Rock/releases) for releases.
 2) IF DESMUME: Extract the contents of the .zip into your DeSmuME folder. That is to say, "lua51.dll" should sit in the same folder as your DeSmuME application.
-(If you already have a copy of lua51.dll from installing another lua script, this is fine, and you do not need to overwrite it.)
-IF BIZHAWK: Copy the contents of the Punk-Rock folder itself into the Bizhawk folder. That is to say, "Soundproof.lua" should sit next to EmuHawk. 
+(If you already have a copy of lua51.dll from installing another lua script, this is fine, and you do not need to overwrite it.)  
+IF BIZHAWK: Copy the contents of ONLY the Punk-Rock folder itself into the Bizhawk folder. That is to say, "Soundproof.lua" should sit next to EmuHawk. 
 
 Setup
 ========
