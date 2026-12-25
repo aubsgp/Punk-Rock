@@ -54,7 +54,7 @@ static void luaL_register(lua_State *L, const char *name, const luaL_Reg *lib)
     if (name)
     {
         lua_pushvalue(L, -1);
-        lua_setfield(L, -10002, name);  // -10002 is LUA_GLOBALSINDEX in Lua 5.1
+        lua_setfield(L, -10002, name);  // -10002 is LUA_GLOBALSINDEX in Lua 5.1. We avoid globals for 5.4, for Bizhawk.
     }
 }
 // End of lua_L implementations.
@@ -110,6 +110,6 @@ static const luaL_Reg liquidVoiceLib[] = {
 
 __declspec(dllexport) int luaopen_LiquidVoice(lua_State *L)
 {
-    luaL_register(L, "liquidVoice", liquidVoiceLib);
+    luaL_register(L, NULL, liquidVoiceLib);
     return 1;
 }

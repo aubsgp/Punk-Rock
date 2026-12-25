@@ -1,4 +1,5 @@
-package.cpath = package.cpath .. ";./bin/?.dll"
+local Emu = require("Emulator")
+package.cpath = package.cpath .. ";./bin/" .. Emu.Emulator .. "/?.dll"
 local lv = require("LiquidVoice")
 
 local Mem = require("Mem")
@@ -110,10 +111,10 @@ if failed then
     print("If PunkRock.exe is not open, please open it.")
 end
 
-emu.registerafter(function()
+Emu.on_end(function()
     MemNode:clear_cache()
-    sPlayer_volume[0]:writebyte(0x01) -- We can't use 0, or else the game will stop computing cB values for the SeqPlayers. But 1 is inaudible, anyway.
-    sPlayer_volume[1]:writebyte(0x01)
+    sPlayer_volume[0]:write_u8(0x01) -- We can't use 0, or else the game will stop computing cB values for the SeqPlayers. But 1 is inaudible, anyway.
+    sPlayer_volume[1]:write_u8(0x01)
 
     if failed then
         failed = not try_write_pipe(last_command, last_target, last_value)
@@ -125,9 +126,9 @@ emu.registerafter(function()
     end
 
     local new_context = nil
-    if sPlayer_count[1]:readbyte() == 1 then -- bgm player takes precedence
+    if sPlayer_count[1]:read_u8() == 1 then -- bgm player takes precedence
         new_context = 1
-    elseif sPlayer_count[0]:readbyte() == 1 then
+    elseif sPlayer_count[0]:read_u8() == 1 then
         new_context = 0
         track[1] = 0
     else
@@ -149,13 +150,13 @@ emu.registerafter(function()
         try_write_pipe(COMMAND_SET_PLAYER, context, 0)
     end
 
-    local volume_read = cB_to_amplitude(SeqPlayer_volume[context]:readword())
+    local volume_read = cB_to_amplitude(SeqPlayer_volume[context]:read_u16())
     if volume_read ~= volume then
         volume = volume_read
         try_write_pipe(COMMAND_SET_FADE, context, volume)
     end
 
-    local curr_track = sSoundSystem_currentBGM:readword()
+    local curr_track = sSoundSystem_currentBGM:read_u16()
     if track[context] ~= curr_track and curr_track ~= 0 then
         track[context] = curr_track
         try_write_pipe(COMMAND_SET_TRACK, context, curr_track)
@@ -172,8 +173,8 @@ emu.registerafter(function()
         hotkey_held = false
     end
 
-    local pause_read_field  = sSoundSystem_fieldBGMPaused:readbyte()
-    local pause_read_battle = sSoundSystem_bgmPaused:readbyte()
+    local pause_read_field  = sSoundSystem_fieldBGMPaused:read_u8()
+    local pause_read_battle = sSoundSystem_bgmPaused:read_u8()
     if pause_read_field ~= bgm_paused[0] then
         bgm_paused[0] = pause_read_field
         try_write_pipe(COMMAND_SET_PAUSE, 0, bgm_paused[0])
@@ -184,26 +185,26 @@ emu.registerafter(function()
     end
 end)
 
-gui.register(function()
+Emu.on_draw(function()
     if hotkey_held then
         if paused == 1 then
-            gui.text(0, 0, "Paused!")
+            Emu.text(0, 0, "Paused!")
         else
-            gui.text(0, 0, "Playing.")
+            Emu.text(0, 0, "Playing.")
         end
     end
 
     if debug then
-        pcall(function() gui.text(0, 15, sPlayer_count[0]:readbyte()) end)
-        pcall(function() gui.text(50, 15, string.format("-0x%x", 0x10000 - SeqPlayer_volume[0]:readword() - 421)) end)
+        pcall(function() Emu.text(0, 15, sPlayer_count[0]:read_u8()) end)
+        pcall(function() Emu.text(50, 15, string.format("-0x%x", 0x10000 - SeqPlayer_volume[0]:read_u16() - 421)) end)
 
-        pcall(function() gui.text(0, 30, sPlayer_count[1]:readbyte()) end)
-        pcall(function() gui.text(50, 30, string.format("-0x%x", 0x10000 - SeqPlayer_volume[1]:readword() - 421)) end)
+        pcall(function() Emu.text(0, 30, sPlayer_count[1]:read_u8()) end)
+        pcall(function() Emu.text(50, 30, string.format("-0x%x", 0x10000 - SeqPlayer_volume[1]:read_u16() - 421)) end)
     end
 end)
 
-emu.registerexit(function()
-    sPlayer_volume[0]:writebyte(0x7f)
-    sPlayer_volume[1]:writebyte(0x7f)
+Emu.on_exit(function()
+    sPlayer_volume[0]:write_u8(0x7f)
+    sPlayer_volume[1]:write_u8(0x7f)
     lv.write_pipe(COMMAND_CLOSE_PLAYER, 0, 0)
 end)

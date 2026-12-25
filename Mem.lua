@@ -1,3 +1,5 @@
+local Emu = require("Emulator")
+
 -- Basic queue implementation. Technically "flawed" in that head and tail slowly drift to larger and larger values. In practice, we will never have a queue that lives long enough for this to remotely matter.
 local Queue = {}
 Queue.__index = Queue
@@ -78,7 +80,7 @@ function MemNode.evaluate_edge(address, relation)
             return nil
         end
         if step == 0 then -- 0 = deref
-            address = memory.readdword(address)
+            address = Emu.read_u32(address)
         else -- anything else is an offset.
             address = address + step
         end
@@ -212,69 +214,67 @@ function MemNode:get_address()
     return MemNode.cache[self]
 end
 
-function MemNode:readbyte(offset)
+function MemNode:read_u8(offset)
     local addr = self:get_address()
     if not addr then
         return false
     end
-    return memory.readbyte(addr + (offset or 0))
+    return Emu.read_u8(addr + (offset or 0))
 end
-function MemNode:writebyte(val, offset)
+function MemNode:write_u8(val, offset)
     local addr = self:get_address()
     if not addr then
         return false
     end
-    memory.writebyte(addr + (offset or 0), val)
+    Emu.write_u8(addr + (offset or 0), val)
     return true
 end
 
-function MemNode:readword(offset)
+function MemNode:read_u16(offset)
     local addr = self:get_address()
     if not addr then
         return false
     end
-    return memory.readword(addr + (offset or 0))
+    return Emu.read_u16(addr + (offset or 0))
 end
-function MemNode:writeword(val, offset)
+function MemNode:write_u16(val, offset)
     local addr = self:get_address()
     if not addr then
         return false
     end
-    memory.writeword(addr + (offset or 0), val)
+    Emu.write_u16(addr + (offset or 0), val)
     return true
 end
 
-function MemNode:readdword(offset)
+function MemNode:read_u32(offset)
     local addr = self:get_address()
     if not addr then
         return false
     end
-    return memory.readdword(addr + (offset or 0))
+    return Emu.read_u32(addr + (offset or 0))
 end
-function MemNode:writedword(val, offset)
+function MemNode:write_u32(val, offset)
     local addr = self:get_address()
     if not addr then
         return false
     end
-    memory.writedword(addr + (offset or 0), val)
+    Emu.write_u32(addr + (offset or 0), val)
     return true
 end
 
-function MemNode:readbyterange(length, offset)
+function MemNode:read_bytes(length, offset)
     local addr = self:get_address()
     if not addr then
         return false
     end
-    return memory.readbyterange(addr + (offset or 0), length)
+    return Emu.read_bytes(addr + (offset or 0), length)
 end
-function MemNode:writebyterange(bytes, offset)
+function MemNode:write_bytes(bytes, offset)
     local addr = self:get_address()
     if not addr then
         return false
     end
-    for i = 1, #bytes do
-        memory.writebyte(addr + (offset or 0) + (i - 1), bytes[i])
-    end
+    Emu.write_bytes(addr + (offset or 0), bytes)
     return true
 end
 
